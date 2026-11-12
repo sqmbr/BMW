@@ -39,8 +39,48 @@
           <figcaption>Portada del proyecto BMW</figcaption>
         </figure> <!--ETIQUETA 3: Utilizo la etiqueta <figure> y <figcaption> para mejorar la accesibilidad y estructura del contenido.-->
       </section>
+      <!--SECCIÓN HISTORIA-->
+      <!-- SECCIÓN MULTIMEDIA -->
+      <section id="multimedia">
+        <h2>Multimedia</h2>
 
-      <!-- SECCIÓN COCHES -->
+        <article>
+          <h3>Historia de BMW</h3>
+          <video controls width="480">
+            <source src="BMW_HISTORIA.mp4" type="video/mp4" />
+            Tu navegador no puede reproducir este vídeo.
+          </video>
+          <p>Vídeo de presentación del proyecto BMW. Si no se reproduce, la información está disponible en las tablas.</p>
+        </article>
+      </section>
+      <!-- SECCIÓN CLUB BMW -->
+       <section id="club-bmw">
+        <h2>Únete al Club de Aficionados BMW M</h2>
+        <p>Recibe novedades sobre preparaciones G-Power y comparte tu coche con la comunidad.</p>
+        <form action="#" method="POST" enctype="multipart/form-data">
+          <div class="form-group">
+            <label for="socio-email">Correo electrónico:</label>
+            <input type="email" id="socio-email" name="socio-email" required placeholder="aficionado@bmw.es" />
+          </div>
+          <div class="form-group">
+            <p>¿Tienes un BMW actualmente?</p>
+            <input type="radio" id="tiene-si" name="propietario" value="si" required />
+            <label for="tiene-si">Sí, soy propietario</label>
+
+            <input type="radio" id="tiene-no" name="propietario" value="no" />
+            <label for="tiene-no">No, pero soy aficionado</label>
+          </div>
+          <div class="form-group">
+            <label for="anio-coche">Año de fabricación de tu coche (si tienes):</label>
+            <input type="number" id="anio-coche" name="anio-coche" min="1972" max="2026" placeholder="Ej. 2021" />
+          </div>
+          <div class="form-group">
+            <label for="foto-coche">Sube una foto de tu BMW o tu coche favorito:</label>
+            <input type="file" id="foto-coche" name="foto-coche" accept="image/*" />
+          </div>
+          <button type="submit" class="btn-enviar">Registrarme en el club</button>
+        </form>
+      </section>
       <section id="coches">
         <h2>Coches</h2>
 
@@ -200,18 +240,7 @@
         </article>
       </section>
 
-      <!-- SECCIÓN MULTIMEDIA -->
-      <section id="multimedia">
-        <h2>Multimedia</h2>
-
-        <article>
-          <h3>Historia de BMW</h3>
-          <video controls width="480">
-            <source src="BMW_HISTORIA.mp4" type="video/mp4" />
-            Tu navegador no puede reproducir este vídeo.
-          </video>
-          <p>Vídeo de presentación del proyecto BMW. Si no se reproduce, la información está disponible en las tablas.</p>
-        </article>
+      <!--SECCIÓN MULTIMEDIA-->
         <article>
           <h3>BMW M5 E60</h3>
           <audio controls>
@@ -312,6 +341,56 @@
         </table>
       </section>
       
+      <section id="configurador">
+        <h2>Configura tu BMW M Ideal</h2>
+        <p>Personaliza cada detalle de tu próximo deportivo alemán.</p>
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="modelo-m">Elige tu modelo base:</label>
+            <select id="modelo-m" name="modelo-m" required>
+                <optgroup label="Gama M Competition">
+                    <option value="m3-comp">BMW M3 Competition</option>
+                    <option value="m4-comp">BMW M4 Competition</option>
+                    <option value="x5m-comp">BMW X5 M Competition</option>
+                </optgroup>
+                <optgroup label="Ediciones Limitadas (CS / CSL)">
+                    <option value="m2-cs">BMW M2 CS</option>
+                    <option value="m3-cs-touring">BMW M3 CS Touring</option>
+                    <option value="m4-csl">BMW M4 CSL</option>
+                    <option value="m5-cs">BMW M5 CS</option>
+                </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="color-bmw">Color BMW Individual:</label>
+            <input type="color" id="color-bmw" name="color-bmw" value="#1e5c3a" />
+          </div>
+
+          <div class="form-group">
+            <p>Tipo de transmisión:</p>
+            <input type="radio" id="cambio-manual" name="transmision" value="manual" required />
+            <label for="cambio-manual">Manual de 6 velocidades</label>
+
+            <input type="radio" id="cambio-auto" name="transmision" value="automatico" />
+            <label for="cambio-auto">Automático M Steptronic (8 vel.)</label>
+          </div>
+
+          <div class="form-group">
+            <p>Equipamiento extra:</p>
+            <input type="checkbox" id="frenos-ceram" name="extras" value="carboceramicos" />
+            <label for="frenos-ceram">Frenos M carbocerámicos</label>
+
+            <input type="checkbox" id="pack-carbono" name="extras" value="carbono" />
+            <label for="pack-carbono">Paquete exterior de fibra de carbono</label>
+
+            <input type="checkbox" id="asientos-bucket" name="extras" value="bucket" />
+            <label for="asientos-bucket">Asientos M Carbon Bucket</label>
+          </div>
+          <button type="submit" class="btn-enviar">Guardar configuración</button>
+        </form>
+      </section>
+
       <section id="paginas-oficiales">
         <h2>PÁGINAS OFICIALES</h2>
 
