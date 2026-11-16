@@ -4,12 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Proyecto 1 · BMW</title>
+    <!-- Enlace al archivo CSS externo -->
     <link rel="stylesheet" href="TRABAJOFINAL.css" />
   </head>
   <body>
     <header>
       <h1>PROYECTO 1 · BMW</h1>
-      <nav aria-label="Menú principal">
+      <nav aria-label="Menú principal"> <!--ETIQUETA 1: utilizas atributos ARIA para que los lectores de pantalla de personas con discapacidad visual identifiquen exactamente qué menú es.-->
         <ul>
           <li><a href="https://www.bmw.es/es/home.html?clc=1a1acv01da11b01basaaf&gclsrc=aw.ds&tl=sea-gl-ES_BMW_NC_BRAND%20PURE_SPA_BND_ALO_%20_CONV_%20_SEAADW-mix-miy-.-sech-BRA_BND_BRAND%20PURE_MUL_NONE-.-e-bmw-.-.&gad_source=1&gad_campaignid=17121122871&gbraid=0AAAAABjoEg5eW2CI3tW_BdCV8i5HK49na&gclid=CjwKCAiAkrbXBhB2EiwA2y1E3pRcdMb5pB6zw4lgHZFmYNANg52T7clvACFhWjhAtoGoivSE-sQoOhoCnUYQAvD_BwE" target="_blank">Inicio</a></li>
           <li><a href="https://www.bmw.es/es/topics/mundo-bmw/cultura/historia-bmw.html" target="_blank">Quiénes somos</a></li>
@@ -19,172 +20,147 @@
     </header>
 
     <main>
+      <!-- SECCIÓN PORTADA -->
       <section id="portada">
         <h2>Bienvenido</h2>
         <p>
-          Web dedicada a los modelos BMW M, con especial atención a las
-          versiones Competition y CS. Está pensada para aficionados al motor
+          Web dedicada a los modelos <abbr title="Bayerische Motoren Werke">BMW</abbr> M, con especial atención a las
+          versiones Competition y <abbr title="ClubSport">CS</abbr>. Está pensada para aficionados al motor
           que quieren comparar versiones, conocer las series limitadas y
           encontrar enlaces oficiales.
         </p>
+        <!--ETIQUETA W3SCHOOLS 1: <abbr> sirve para marcar una abreviatura o sigla. Con el atributo title, al pasar el ratón por encima se muestra el significado completo (BMW = Bayerische Motoren Werke, CS = ClubSport). Ayuda a que cualquier visitante y los lectores de pantalla entiendan las siglas.-->
         <figure>
-          <!-- Formato WebP con alternativa JPG (picture) y variantes por ancho (srcset) -->
           <picture>
             <source srcset="portada.webp" type="image/webp" />
-            <a 
-            href="https://www.bmw.es/es/home.html?clc=1a1acv01da11b01basaaf&gclsrc=aw.ds&tl=sea-gl-ES_BMW_NC_BRAND%20PURE_SPA_BND_ALO_%20_CONV_%20_SEAADW-mix-miy-.-sech-BRA_BND_BRAND%20PURE_MUL_NONE-.-e-bmw-.-.&gad_source=1&gad_campaignid=17121122871&gbraid=0AAAAABjoEg5eW2CI3tW_BdCV8i5HK49na&gclid=CjwKCAiAkrbXBhB2EiwA2y1E3pRcdMb5pB6zw4lgHZFmYNANg52T7clvACFhWjhAtoGoivSE-sQoOhoCnUYQAvD_BwE"
-            target="_blank">
-            <img
-              src="portada.jpg"
-              alt="Portada del proyecto: un BMW de la gama M"
-            />
+            <a href="https://bmw.es" target="_blank">
+              <img src="portada.jpg" alt="Portada del proyecto: un BMW de la gama M"/>
             </a>
-          </picture>
+          </picture> <!--ETIQUETA 2: Para ofrecer una versión moderna y ligera (`.webp`) con respaldo automático a `.jpg` si el navegador es antiguo.-->
           <figcaption>Portada del proyecto BMW</figcaption>
-        </figure>
+        </figure> <!--ETIQUETA 3: Utilizo la etiqueta <figure> y <figcaption> para mejorar la accesibilidad y estructura del contenido.-->
       </section>
+      <!--SECCIÓN HISTORIA-->
+      <!-- SECCIÓN MULTIMEDIA -->
+      <section id="multimedia">
+        <h2>Multimedia</h2>
 
+        <article>
+          <h3>Historia de BMW</h3>
+          <video controls width="480">
+            <source src="BMW_HISTORIA.mp4" type="video/mp4" />
+            Tu navegador no puede reproducir este vídeo.
+          </video>
+          <p>Vídeo de presentación del proyecto BMW. Si no se reproduce, la información está disponible en las tablas.</p>
+        </article>
+      </section>
+      <!-- SECCIÓN CLUB BMW -->
+       <section id="club-bmw">
+        <h2>Únete al Club de Aficionados BMW M</h2>
+        <p>Recibe novedades sobre preparaciones G-Power y comparte tu coche con la comunidad.</p>
+        <!--ETIQUETA W3SCHOOLS 2: <mark> resalta un texto (por defecto con fondo amarillo) para llamar la atención del lector sobre una palabra importante, como si usaras un rotulador fosforito. Aquí destaca "G-Power", que es el tema principal de las novedades del club.-->
+        <form action="#" method="POST" enctype="multipart/form-data">
+          <div class="form-group">
+            <label for="socio-email">Correo electrónico:</label>
+            <input type="email" id="socio-email" name="socio-email" required placeholder="aficionado@bmw.es" />
+          </div>
+          <div class="form-group">
+            <p>¿Tienes un BMW actualmente?</p>
+            <input type="radio" id="tiene-si" name="propietario" value="si" required />
+            <label for="tiene-si">Sí, soy propietario</label>
+
+            <input type="radio" id="tiene-no" name="propietario" value="no" />
+            <label for="tiene-no">No, pero soy aficionado</label>
+          </div>
+          <div class="form-group">
+            <label for="anio-coche">Año de fabricación de tu coche (si tienes):</label>
+            <input type="number" id="anio-coche" name="anio-coche" min="1972" max="2026" placeholder="Ej. 2021" />
+          </div>
+          <div class="form-group">
+            <label for="modelo-coche">Modelo de tu coche (si tienes):</label>
+            <input type="text" id="modelo-coche" name="modelo-coche" list="modelos-bmw" placeholder="Empieza a escribir..." />
+            <datalist id="modelos-bmw">
+              <option value="BMW M2 CS"></option>
+              <option value="BMW M3 Competition"></option>
+              <option value="BMW M3 CS Touring"></option>
+              <option value="BMW M4 CSL"></option>
+              <option value="BMW M5 CS"></option>
+              <option value="BMW X5 M Competition"></option>
+            </datalist>
+            <!--ETIQUETA W3SCHOOLS 3: <datalist> crea una lista de sugerencias para un campo de texto. Se vincula con el atributo list del <input> (list="modelos-bmw") y el id del datalist (id="modelos-bmw"). El usuario puede elegir un modelo de la lista o escribir el suyo propio, a diferencia de <select>, que obliga a elegir una de las opciones.-->
+          </div>
+          <div class="form-group">
+            <label for="foto-coche">Sube una foto de tu BMW o tu coche favorito:</label>
+            <input type="file" id="foto-coche" name="foto-coche" accept="image/*" />
+          </div>
+          <button type="submit" class="btn-enviar">Registrarme en el club</button>
+        </form>
+      </section>
       <section id="coches">
         <h2>Coches</h2>
 
         <article>
           <h3>BMW M competition (Estándar)</h3>
-          <a
-            href="https://www.bmw.es/es/coches-bmw.html?bmwM=yes"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="BMW M3.jpg"
-              alt="BMW M3 Competition: estética y velocidad"
-              width="800"
-              height="900"
-            />
+          <a href="https://www.bmw.es/es/coches-bmw.html" target="_blank" rel="noopener noreferrer"> <!--ETIQUETA 4: utilizo el atributo rel="noopener noreferrer" para mejorar la seguridad al abrir enlaces en una nueva pestaña.-->
+            <img src="BMW M3.jpg" alt="BMW M3 Competition: estética y velocidad" width="800" height="900" />
           </a>
         </article>
 
         <article>
           <h3>BMW CS (ClubSport)</h3>
-          <a
-            href="https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-m2-cs/2025/bmw-m2-cs.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="BMW M2.jpg"
-              alt="BMW M2 CS ClubSport: circuito y serie limitada"
-              width="800"
-              height="500"
-            />
+          <a href="https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-m2-cs/2025/bmw-m2-cs.html" target="_blank" rel="noopener noreferrer">
+            <img src="BMW M2.jpg" alt="BMW M2 CS ClubSport: circuito y serie limitada" width="800" height="500" />
           </a>
 
-          <table border="1">
-            <caption>
-              Las joyas de la colección
-            </caption>
+          <table>
+            <caption>Las joyas de la colección</caption> <!--ETIQUETA 5: Utilizo la etiqueta <caption> para proporcionar un título descriptivo a la tabla, mejorando la accesibilidad.-->
             <thead>
               <tr>
                 <th scope="col">Modelo CS</th>
-                <th scope="col">Unidades Producidas a nivel mundial</th>
-                <th scope="col">Precio original/mercado de colección</th>
+                <th scope="col">Unidades Producidas</th>
+                <th scope="col">Precio original / mercado</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">
-                  <img
-                    src="BMWM2CS.jpg"
-                    alt="BMW M2 CS (F87)"
-                    width="600"
-                    height="400"
-                  />
-                </th>
-                <td> 2381u </td>
-                <td>Original:104.000€/segunda mano:&gt;120.000€</td>
+                <th scope="row"><img src="BMWM2CS.jpg" alt="BMW M2 CS (F87)" width="600" height="400" /></th>
+                <td>2381u</td>
+                <td>Original: 104.000€ / Segunda mano: &gt;120.000€</td>
               </tr>
               <tr>
-                <th scope="row">
-                  <img
-                    src="BMWM2CS2026.jpg"
-                    alt="BMW M2 CS (G87)"
-                    width="600"
-                    height="400"
-                  />
-                </th>
+                <th scope="row"><img src="BMWM2CS2026.jpg" alt="BMW M2 CS (G87)" width="600" height="400" /></th>
                 <td>2882u</td>
-                <td>En torno 140.000€</td>
+                <td>En torno a 140.000€</td>
               </tr>
               <tr>
-                <th scope="row">
-                  <img
-                    src="BMWM3CS.jpg"
-                    alt="BMW M3 CS (F80)"
-                    width="600"
-                    height="400"
-                  />
-                </th>
+                <th scope="row"><img src="BMWM3CS.jpg" alt="BMW M3 CS (F80)" width="600" height="400" /></th>
                 <td>1200u</td>
-                <td>Mercado actual: 95.000€-100.000€</td>
+                <td>Mercado actual: 95.000€ - 100.000€</td>
               </tr>
               <tr>
-                <th scope="row">
-                  <img
-                    src="BMWM3G80.jpg"
-                    alt="BMW M3 CS (G80)"
-                    width="600"
-                    height="400"
-                  />
-                </th>
+                <th scope="row"><img src="BMWM3G80.jpg" alt="BMW M3 CS (G80)" width="600" height="400" /></th>
                 <td>1727u</td>
                 <td>A partir de 180.000€</td>
               </tr>
               <tr>
-                <th scope="row">
-                  <img
-                    src="BMWM3TOURING.jpg"
-                    alt="BMW M3 CS Touring (G81)"
-                    width="600"
-                    height="400"
-                  />
-                </th>
+                <th scope="row"><img src="BMWM3TOURING.jpg" alt="BMW M3 CS Touring (G81)" width="600" height="400" /></th>
                 <td>940u</td>
                 <td>Supera los 190.000€</td>
               </tr>
               <tr>
-                <th scope="row">
-                  <img
-                    src="BMWM4CS.jpg"
-                    alt="BMW M4 CS (F82)"
-                    width="600"
-                    height="400"
-                  />
-                </th>
+                <th scope="row"><img src="BMWM4CS.jpg" alt="BMW M4 CS (F82)" width="600" height="400" /></th>
                 <td>3000u</td>
-                <td>Segunda mano:90.000€</td>
+                <td>Segunda mano: 90.000€</td>
               </tr>
               <tr>
-                <th scope="row">
-                  <img
-                    src="BMWM4G82.jpg"
-                    alt="BMW M4 CS (G82)"
-                    width="600"
-                    height="400"
-                  />
-                </th>
+                <th scope="row"><img src="BMWM4G82.jpg" alt="BMW M4 CS (G82)" width="600" height="400" /></th>
                 <td>1700-2000u</td>
-                <td>Precio oficial:193.000€</td>
+                <td>Precio oficial: 193.000€</td>
               </tr>
               <tr>
-                <th scope="row">
-                  <img
-                    src="BMWM5CS.jpg"
-                    alt="BMW M5 CS (F90)"
-                    width="600"
-                    height="400"
-                  />
-                </th>
+                <th scope="row"><img src="BMWM5CS.jpg" alt="BMW M5 CS (F90)" width="600" height="400" /></th>
                 <td>1132u</td>
-                <td>Original: 180.000€/revalorizado:&gt;200.000</td>
+                <td>Original: 180.000€ / Revalorizado: &gt;200.000€</td>
               </tr>
             </tbody>
           </table>
@@ -192,87 +168,40 @@
 
         <article>
           <h3>BMW G-POWER Y HURRICANE (Monstruos alemanes)</h3>
-          <a
-            href="https://www.g-power.com/en/configurator/bmw-1/3-series-38"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="G-Power_BMW.jpg"
-              alt="BMW preparado por G-Power: potencia y agresividad"
-              width="600"
-              height="400"
-            />
+          <a href="https://www.g-power.com/en/" target="_blank" rel="noopener noreferrer">
+            <img src="G-Power_BMW.jpg" alt="BMW preparado por G-Power: potencia y agresividad" width="600" height="400" />
           </a>
         </article>
 
         <article>
           <h3>BMWs SUV M Competition (Comodidad y potencia)</h3>
-          <a
-            href="https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-x5-m/2023/bmw-x5-m.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="BMW X5M.jpg"
-              alt="BMW X5 M Competition: espacio y todoterreno"
-              width="600"
-              height="600"
-            />
+          <a href="https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-x5-m/2023/bmw-x5-m.html" target="_blank" rel="noopener noreferrer">
+            <img src="BMW X5M.jpg" alt="BMW X5 M Competition: espacio y todoterreno" width="600" height="600" />
           </a>
         </article>
 
         <article>
           <h3>BMW M3 E46 CSL (Coche de circuito para calle)</h3>
-          <a
-            href="https://www.bmw-m.com/en/topics/magazine-article-pool/the-bmw-m3-csl.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="BMW M3 CSL.jpg"
-              alt="BMW M3 E46 CSL, coche de circuito para la calle"
-              width="600"
-              height="400"
-            />
+          <a href="https://www.bmw-m.com/en/topics/magazine-article-pool/the-bmw-m3-csl.html" target="_blank" rel="noopener noreferrer">
+            <img src="BMW M3 CSL.jpg" alt="BMW M3 E46 CSL, coche de circuito para la calle" width="600" height="400" />
           </a>
         </article>
 
         <article>
           <h3>BMW M4 CSL</h3>
-          <a
-            href="https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m4-csl-g82.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="BMW M4.jpg"
-              alt="BMW M4 CSL (G82)"
-              width="800"
-              height="800"
-            />
+          <a href="https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m4-csl-g82.html" target="_blank" rel="noopener noreferrer">
+            <img src="BMW M4.jpg" alt="BMW M4 CSL (G82)" width="800" height="800" />
           </a>
         </article>
 
         <article>
           <h3>Competition vs CS</h3>
-          <a
-            href="https://arvante.com/es/blogs/news/bmw-m2-vs-m2-competition-vs-m2-cs-full-comparison-of-the-f87-lineup"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="competition vs cs.jpg"
-              alt="Comparativa entre el BMW M2 Competition y el M2 CS (F87)"
-              width="600"
-              height="400"
-            />
+          <a href="https://arvante.com/es/blogs/news/bmw-m2-vs-m2-competition-vs-m2-cs-full-comparison-of-the-f87-lineup" target="_blank" rel="noopener noreferrer">
+            <img src="competition vs cs.jpg" alt="Comparativa entre el BMW M2 Competition y el M2 CS (F87)" width="600" height="400" />
           </a>
 
-          <table border="1">
-            <caption>
-              <strong>Diferencias Competition y CS de fábrica</strong>
-            </caption>
+          <table>
+            <caption><strong>Diferencias Competition y CS de fábrica</strong></caption>
             <thead>
               <tr>
                 <th scope="col">Elemento</th>
@@ -284,66 +213,37 @@
               <tr>
                 <th scope="row">Enfoque principal</th>
                 <td>Gran turismo rápido para uso diario y viajes</td>
-                <td>
-                  Rendimiento máximo en circuito sin perder homologación en la
-                  calle
-                </td>
+                <td>Rendimiento máximo en circuito sin perder homologación en la calle</td>
               </tr>
               <tr>
                 <th scope="row">Aislamiento e insonorización</th>
-                <td>
-                  Completo, alfombrillas gruesas materiales aislantes en el
-                  motor y pasos de rueda
-                </td>
-                <td>
-                  Reducido, se elimina material insonorizante para escuchar más
-                  el motor y ahorrar peso
-                </td>
+                <td>Completo, alfombrillas gruesas materiales aislantes en el motor y pasos de rueda</td>
+                <td>Reducido, se elimina material insonorizante para escuchar más el motor y ahorrar peso</td>
               </tr>
               <tr>
                 <th scope="row">Uso de fibra de carbono</th>
                 <td>Opcional en el techo o en paquetes exteriores estéticos.</td>
-                <td>
-                  De serie en capó (con salidas de aire), techo, splitter
-                  delantero, difusor y alerón.
-                </td>
+                <td>De serie en capó (con salidas de aire), techo, splitter delantero, difusor y alerón.</td>
               </tr>
               <tr>
                 <th scope="row">Asientos</th>
                 <td>Asientos deportivos M eléctricos y calefactables</td>
-                <td>
-                  Asientos M Carbon Bucket de serie con estructuras fijas y
-                  formas radicales para sujetar el cuerpo.
-                </td>
+                <td>Asientos M Carbon Bucket de serie con estructuras fijas y formas radicales para sujetar el cuerpo.</td>
               </tr>
               <tr>
                 <th scope="row">Consola central</th>
-                <td>
-                  Estándar con reposabrazos, huecos portavasos y guantera
-                  central.
-                </td>
-                <td>
-                  Consola simplificada fabricada enteramente en fibra de carbono
-                </td>
+                <td>Estándar con reposabrazos, huecos portavasos y guantera central.</td>
+                <td>Consola simplificada fabricada enteramente en fibra de carbono</td>
               </tr>
               <tr>
                 <th scope="row">Escape</th>
                 <td>Sistema M estándar regulable por válvulas</td>
-                <td>
-                  Silenciador trasero de titanio, que reduce más de 4 kg y
-                  ofrece un tono mucho más metálico y ruidoso.
-                </td>
+                <td>Silenciador trasero de titanio, que reduce más de 4 kg y ofrece un tono mucho más metálico y ruidoso.</td>
               </tr>
               <tr>
                 <th scope="row">Puesta a punto del chasis</th>
-                <td>
-                  Suspensión adaptativa M equilibrada para calles en mal estado
-                  y autovía.
-                </td>
-                <td>
-                  Muelles, amortiguadores y barras estabilizadoras específicas.
-                  Caídas de las ruedas más agresivas orientadas a pista.
-                </td>
+                <td>Suspensión adaptativa M equilibrada para calles en mal estado y autovía.</td>
+                <td>Muelles, amortiguadores y barras estabilizadoras específicas. Caídas de las ruedas más agresivas orientadas a pista.</td>
               </tr>
               <tr>
                 <th scope="row">Detalles visuales únicos</th>
@@ -355,34 +255,15 @@
         </article>
       </section>
 
-      <section id="multimedia">
-        <h2>Multimedia</h2>
-
+      <!--SECCIÓN MULTIMEDIA-->
         <article>
-          <h3>Vídeo de presentación</h3>
-          <video controls width="480">
-            <source src="Media/video-promocion.mp4" type="video/mp4" />
-            Tu navegador no puede reproducir este vídeo.
-          </video>
-          <p>
-            Vídeo de presentación del proyecto BMW. Si no se reproduce, la
-            información de los modelos está disponible en las tablas de esta
-            página.
-          </p>
-        </article>
-
-        <article>
-          <h3>Audio de aviso</h3>
+          <h3>BMW M5 E60</h3>
           <audio controls>
-            <source src="Media/audio-aviso.mp3" type="audio/mpeg" />
+            <source src="BMWM5E60Sound.mp3" type="audio/mpeg" />
             Tu navegador no puede reproducir este audio.
           </audio>
-          <p>
-            Aviso en audio sobre el proyecto BMW. Si no puedes escucharlo, el
-            contenido principal de esta página está disponible en texto.
-          </p>
-        </article>
-      </section>
+          <p>Audio aceleración BMW M5 E60.</p>
+        </article> <!-- Etiqueta extra 1 -->
         <table border="1">
           <caption>
             Modelos destacados y su página de información
@@ -474,6 +355,57 @@
           </tbody>
         </table>
       </section>
+      
+      <section id="configurador">
+        <h2>Configura tu BMW M Ideal</h2>
+        <p>Personaliza cada detalle de tu próximo deportivo alemán.</p>
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="modelo-m">Elige tu modelo base:</label>
+            <select id="modelo-m" name="modelo-m" required>
+                <optgroup label="Gama M Competition">
+                    <option value="m3-comp">BMW M3 Competition</option>
+                    <option value="m4-comp">BMW M4 Competition</option>
+                    <option value="x5m-comp">BMW X5 M Competition</option>
+                </optgroup>
+                <optgroup label="Ediciones Limitadas (CS / CSL)">
+                    <option value="m2-cs">BMW M2 CS</option>
+                    <option value="m3-cs-touring">BMW M3 CS Touring</option>
+                    <option value="m4-csl">BMW M4 CSL</option>
+                    <option value="m5-cs">BMW M5 CS</option>
+                </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="color-bmw">Color BMW Individual:</label>
+            <input type="color" id="color-bmw" name="color-bmw" value="#1e5c3a" />
+          </div>
+
+          <div class="form-group">
+            <p>Tipo de transmisión:</p>
+            <input type="radio" id="cambio-manual" name="transmision" value="manual" required />
+            <label for="cambio-manual">Manual de 6 velocidades</label>
+
+            <input type="radio" id="cambio-auto" name="transmision" value="automatico" />
+            <label for="cambio-auto">Automático M Steptronic (8 vel.)</label>
+          </div>
+
+          <div class="form-group">
+            <p>Equipamiento extra:</p>
+            <input type="checkbox" id="frenos-ceram" name="extras" value="carboceramicos" />
+            <label for="frenos-ceram">Frenos M carbocerámicos</label>
+
+            <input type="checkbox" id="pack-carbono" name="extras" value="carbono" />
+            <label for="pack-carbono">Paquete exterior de fibra de carbono</label>
+
+            <input type="checkbox" id="asientos-bucket" name="extras" value="bucket" />
+            <label for="asientos-bucket">Asientos M Carbon Bucket</label>
+          </div>
+          <button type="submit" class="btn-enviar">Guardar configuración</button>
+        </form>
+      </section>
+
       <section id="paginas-oficiales">
         <h2>PÁGINAS OFICIALES</h2>
 
@@ -492,7 +424,7 @@
               <th scope="row">BMW</th>
               <td>
                 <a
-                  href="https://www.bmw.es/es/home.html"
+                  href="https://bmw.es"
                   target="_blank"
                   rel="noopener noreferrer"
                   >BMW ESPAÑA</a
@@ -534,10 +466,16 @@
             </tr>
           </tbody>
         </table>
-        <!-- SECCIÓN FORMULARIO DE CONTACTO -->
+      </section>
+      <!-- SECCIÓN FORMULARIO DE CONTACTO -->
       <section id="contacto">
         <h2>Formulario de Contacto</h2>
         <p>¿Tienes alguna duda sobre las versiones o quieres enviarnos una sugerencia? Escríbenos.</p>
+        <address>
+          Atención al cliente oficial:
+          <a href="https://www.bmw.es/es/more-bmw/atencion-al-cliente.html" target="_blank" rel="noopener noreferrer">BMW España</a>
+        </address>
+        <!--ETIQUETA W3SCHOOLS 4: <address> define la información de contacto de una persona, organización o de la propia página (enlaces, correo, teléfono, dirección). Es una etiqueta semántica: los navegadores y buscadores entienden que ese bloque es información de contacto, y por defecto el texto se muestra en cursiva.-->
         
         <form action="#" method="POST">
           <div class="form-group">
@@ -576,7 +514,8 @@
     </main>
 
     <footer>
-      <p>Proyecto 1 · BMW · Taller integrador UT3</p>
+      <p>Proyecto 1 · BMW · Taller integrador UT3 · <time datetime="2026">2026</time></p>
+      <!--ETIQUETA W3SCHOOLS 5: <time> representa una fecha o una hora en un formato que entienden las máquinas. El atributo datetime="2026" es el valor "técnico" que leen navegadores y buscadores, mientras que el texto entre las etiquetas es lo que ve la persona. Útil para fechas de publicación, eventos o calendarios.-->
     </footer>
   </body>
 </html>
