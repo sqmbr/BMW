@@ -1,11 +1,13 @@
+/* ===== ESTILOS GENERALES ===== */
 /* ETIQUETA 1: El selector universal (*) aplica estas reglas a todos los elementos.*/
 /* ETIQUETA 2: box-sizing: border-box hace que el padding y el borde cuenten dentro del ancho y alto del elemento, así las medidas no se descuadran. */
+/* Esta regla quita los márgenes y rellenos que los navegadores ponen por defecto, para partir de cero en todos los elementos. */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
+/* body: estilos base de toda la página. */
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #121314;
@@ -20,15 +22,16 @@ body {
 }
 
 /* Encabezado y Navegación */
+/* header: cabecera de la página, con fondo más oscuro y una línea azul en la parte de abajo. */
 header {
   background-color: #0b0c0d;
-  padding: 20px;
+  padding: 20px; /* Espacio interior alrededor del contenido */
   text-align: center;
   border-bottom: 3px solid #1c69d4; /* Azul BMW */
 }
-
+/* Título principal de la cabecera. */
 header h1 {
-  font-size: 2rem;
+  font-size: 2rem; /* Tamaño de la letra (2 veces el tamaño base) */
   letter-spacing: 2px;
   margin-bottom: 15px;
   color: #fff;
@@ -38,40 +41,42 @@ header h1 {
 
 /* ETIQUETA 3: display: flex activa Flexbox, que coloca los elementos del menú en fila. */
 /* ETIQUETA 4: justify-content: center los centra y gap deja 20px de separación entre los enlaces. */
+/* Lista del menú de navegación. */
 nav ul {
-  list-style: none;
+  list-style: none; /* Quita los puntos de la lista */
   display: flex;
   justify-content: center;
   gap: 20px;
 }
-
+/* Enlaces del menú: sin subrayado, en negrita y de color azul claro. */
 nav a {
   color: #a5d6ff;
-  text-decoration: none;
+  text-decoration: none; /* Quita el subrayado de los enlaces */
   font-weight: bold;
   /* ETIQUETA 5: transition hace que el cambio de color del enlace no sea brusco, sino progresivo durante 0.3 segundos cuando se activa el :hover. */
   transition: color 0.3s ease;
 }
-
+/* Enlaces del menú al pasar el ratón por encima: cambian a rojo. */
 nav a:hover {
   color: #ff3c3c; /* Rojo M */
 }
 
 /* Contenedor principal y Secciones */
+/* main: contenedor central. Limita el ancho a 1000px y lo centra en la pantalla. */
 main {
   max-width: 1000px;
-  margin: 30px auto;
-  padding: 0 20px;
+  margin: 30px auto; /* 30px arriba y abajo; auto a los lados lo centra horizontalmente */
+  padding: 0 20px; /* Espacio lateral para que no toque los bordes en pantallas pequeñas */
 }
-
+/* section: cada sección es una tarjeta con fondo propio, bordes redondeados y una franja azul a la izquierda. */
 section {
   background-color: #1a1c1e;
   padding: 25px;
-  margin-bottom: 30px;
-  border-radius: 8px;
-  border-left: 5px solid #1c69d4;
+  margin-bottom: 30px; /* Separación entre secciones */
+  border-radius: 8px; /* Esquinas redondeadas */
+  border-left: 5px solid #1c69d4; /* Franja azul a la izquierda */
 }
-
+/* Títulos de sección (h2): blancos y con una línea fina debajo. */
 section h2 {
   color: #fff;
   margin-bottom: 15px;
@@ -80,36 +85,38 @@ section h2 {
 }
 
 /* Contenido de artículos y multimedia */
+/* article: cada bloque de contenido es una tarjeta más clara que la sección que lo contiene. */
 article {
   margin-bottom: 40px;
   background-color: #222529;
   padding: 20px;
   border-radius: 6px;
 }
-
+/* Títulos de artículo (h3): en azul claro. */
 article h3 {
   margin-bottom: 15px;
   color: #a5d6ff;
 }
-
+/* Imágenes y vídeos: ocupan todo el ancho disponible (hasta 1000px), mantienen su proporción y tienen esquinas redondeadas. */
 img, video {
-  max-width: 1000px;
-  width: 100%;
-  height: auto;
-  display: block;
-  margin: 15px 0;
+  max-width: 1000px; /* Nunca más anchos que 1000px */
+  width: 100%; /* Ocupan todo el ancho del contenedor */
+  height: auto; /* La altura se ajusta sola para no deformar la imagen */
+  display: block; /* Se comportan como un bloque (ocupan su propia línea) */
+  margin: 15px 0; /* Espacio arriba y abajo */
   border-radius: 4px;
 }
 
 /* ETIQUETA W3SCHOOLS 3: opacity controla la transparencia de un elemento (de 0 a 1). Las imágenes que son enlaces se vuelven un poco transparentes (0.8) al pasar el ratón, avisando al usuario de que se pueden pulsar. */
+/* Imágenes que son enlaces: preparan una transición suave para el cambio de transparencia. */
 a img {
   transition: opacity 0.3s ease;
 }
-
+/* Al pasar el ratón sobre una imagen-enlace se vuelve algo transparente. */
 a img:hover {
   opacity: 0.8;
 }
-
+/* Pie de foto (figcaption): texto pequeño, gris y centrado. */
 figcaption {
   font-size: 0.9rem;
   color: #888;
@@ -118,26 +125,27 @@ figcaption {
 }
 
 /* Tablas estilizadas */
+/* table: ocupa todo el ancho, los bordes de las celdas se juntan (collapse) y tiene fondo oscuro. */
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: collapse; /* Une los bordes de las celdas en una sola línea */
   margin: 20px 0;
   background-color: #121314;
 }
-
+/* caption: título de la tabla, en negrita, blanco y alineado a la izquierda. */
 caption {
   font-weight: bold;
   padding: 10px;
   color: #fff;
   text-align: left;
 }
-
+/* Celdas de encabezado (th) y de datos (td): relleno interior, texto a la izquierda y borde fino gris. */
 th, td {
   padding: 12px;
   text-align: left;
   border: 1px solid #333;
 }
-
+/* Fila de cabecera de la tabla: fondo azul BMW y texto blanco. */
 thead th {
   background-color: #1c69d4;
   color: #fff;
@@ -147,10 +155,10 @@ thead th {
 tbody tr:nth-child(even) {
   background-color: #1a1c1e;
 }
-
+/* Miniaturas de las tablas (imágenes dentro de th del cuerpo): tamaño pequeño y fijo. */
 tbody th img {
-  max-width: 120px;
-  margin: 0;
+  max-width: 120px; /* Ancho máximo de la miniatura */
+  margin: 0; /* Quita el margen general de las imágenes */
   /* ETIQUETA W3SCHOOLS 2: object-fit indica cómo se ajusta una imagen a su caja cuando tiene alto y ancho fijos.*/
   /* ETIQUETA 7: Con cover la imagen rellena todo el espacio recortando lo que sobre, pero sin deformarse. Así todas las miniaturas de la tabla tienen el mismo tamaño (120x80). */
   height: 80px;
@@ -158,16 +166,18 @@ tbody th img {
 }
 
 /* Enlaces globales */
+/* a: todos los enlaces de la web son azules, con transición suave al cambiar de color. */
 a {
   color: #1c69d4;
   transition: color 0.2s ease;
 }
-
+/* Todos los enlaces se ponen rojos al pasar el ratón. */
 a:hover {
   color: #ff3c3c;
 }
 
 /* Pie de página */
+/* footer: pie de página con fondo oscuro, texto gris pequeño y centrado. */
 footer {
   text-align: center;
   padding: 20px;
@@ -177,17 +187,18 @@ footer {
   margin-top: 5px;
 }
 /* Estilos específicos para el Formulario */
+/* form: limita el ancho de los formularios a 600px y los alinea a la izquierda. */
 form {
   max-width: 600px;
-  margin: 20px 0 0 0;
+  margin: 20px 0 0 0; /* Solo deja margen por arriba */
 }
-
+/* .form-group: cada grupo (etiqueta + campo) se apila en vertical con flexbox. */
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 20px; /* Separación entre grupos */
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* Coloca los elementos uno debajo de otro */
 }
-
+/* Etiquetas de los campos: en negrita, blancas y con un pequeño espacio hasta el campo. */
 .form-group label {
   font-weight: bold;
   margin-bottom: 8px;
@@ -196,6 +207,7 @@ form {
 }
 
 /* Campos de texto, select y textarea */
+/* Mismo estilo para todos los campos de escritura: ocupan todo el ancho, fondo oscuro y borde redondeado. */
 form input[type="text"],
 form input[type="email"],
 form input[type="number"],
@@ -207,23 +219,25 @@ form textarea {
   border: 1px solid #444;
   border-radius: 4px;
   color: #e0e0e0;
-  font-family: inherit;
+  font-family: inherit; /* Usa la misma letra que el resto de la página (por defecto los campos usan otra) */
   font-size: 1rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Suaviza el cambio al hacer clic en el campo */
 }
 
 /* Enfoque de los campos (Focus) */
+/* Cuando haces clic en un campo (focus): se quita el borde por defecto y se resalta en azul con un brillo suave. */
 form input:focus,
 form input[type="number"]:focus,
 form select:focus,
 form textarea:focus {
-  outline: none;
+  outline: none; /* Quita el contorno que pone el navegador */
   border-color: #1c69d4; /* Azul BMW cuando haces clic */
-  box-shadow: 0 0 8px rgba(28, 105, 212, 0.4);
-  color-scheme: dark;
+  box-shadow: 0 0 8px rgba(28, 105, 212, 0.4); /* Brillo azul alrededor del campo */
+  color-scheme: dark; /* Hace que los elementos del navegador (desplegables, calendarios) usen tema oscuro */
 }
 
 /* Selector de color BMW Individual */
+/* Selector de color: cuadrado pequeño con fondo oscuro y borde fino. */
 form input[type="color"] {
   width: 80px;
   height: 45px;
@@ -231,10 +245,11 @@ form input[type="color"] {
   background-color: #121314;
   border: 1px solid #444;
   border-radius: 4px;
-  cursor: pointer;
+  cursor: pointer; /* El cursor cambia a una mano al pasar por encima */
 }
 
 /* Botones Radio y Checkbox */
+/* Botones radio y casillas: tamaño fijo de 18px y alineados con su texto. */
 form input[type="radio"],
 form input[type="checkbox"] {
   /* ETIQUETA 8: accent-color cambia el color de los botones radio y las casillas checkbox al rojo M, sin tener que rediseñarlos desde cero. */
@@ -242,11 +257,12 @@ form input[type="checkbox"] {
   width: 18px;
   height: 18px;
   cursor: pointer;
-  vertical-align: middle;
+  vertical-align: middle; /* Alinea el botón con el centro del texto */
   margin-right: 8px;
 }
 
 /* Etiquetas al lado de radio y checkbox */
+/* Etiquetas que van justo después de un radio o una casilla: texto normal (no negrita) y en la misma línea. El símbolo + selecciona el elemento que viene inmediatamente después. */
 form input[type="radio"] + label,
 form input[type="checkbox"] + label {
   display: inline-block;
@@ -257,33 +273,36 @@ form input[type="checkbox"] + label {
 }
 
 /* Estilo específico para el grupo de términos y condiciones */
+/* Grupo de la casilla de privacidad: casilla y texto en la misma fila y centrados verticalmente. */
+
 .form-group.checkbox {
-  flex-direction: row;
+  flex-direction: row; /* Coloca los elementos uno al lado del otro */
   align-items: center;
   gap: 10px;
 }
-
+/* Quita el margen derecho de la casilla de privacidad (el espacio ya lo da el gap de arriba). */
 .form-group.checkbox input[type="checkbox"] {
   margin-right: 0;
 }
-
+/* Quita el espacio inferior de la etiqueta de privacidad para que quede alineada con la casilla. */
 .form-group.checkbox label {
   margin-bottom: 0;
 }
 
 /* Campo de subida de archivo */
+/* Campo de subida de archivo: borde discontinuo para indicar la zona donde se elige el archivo. */
 form input[type="file"] {
   width: 100%;
   padding: 10px;
   background-color: #121314;
-  border: 1px dashed #444;
+  border: 1px dashed #444; /* Borde de rayas*/
   border-radius: 4px;
   color: #e0e0e0;
   font-family: inherit;
   font-size: 0.9rem;
   cursor: pointer;
 }
-
+/* Botón interno "Seleccionar archivo": se le da el color azul BMW. ::file-selector-button es la parte del botón dentro del campo de archivo. */
 form input[type="file"]::file-selector-button {
   background-color: #1c69d4; /* Azul BMW */
   color: #fff;
@@ -295,50 +314,52 @@ form input[type="file"]::file-selector-button {
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
-
+/* El botón de archivo se oscurece un poco al pasar el ratón. */
 form input[type="file"]::file-selector-button:hover {
   background-color: #1553a8;
 }
 
 /* Botón de envío deportivo */
+/* .btn-enviar: botón rojo de enviar, con texto en mayúsculas y letra espaciada. */
 .btn-enviar {
   background-color: #ff3c3c; /* Rojo M */
   color: #fff;
-  border: none;
+  border: none; /* Sin borde */
   padding: 12px 24px;
   font-size: 1rem;
   font-weight: bold;
   border-radius: 4px;
   cursor: pointer;
-  text-transform: uppercase;
+  text-transform: uppercase; /* Convierte el texto a mayúsculas */
   letter-spacing: 1px;
-  transition: background-color 0.3s ease, transform 0.1s ease;
+  transition: background-color 0.3s ease, transform 0.1s ease; /* Suaviza el cambio de color y el efecto de pulsación */
 }
-
+/* Al pasar el ratón, el botón se oscurece. */
 .btn-enviar:hover {
   background-color: #d62222; /* Rojo más oscuro al pasar el ratón */
 }
-
+/* Mientras se mantiene pulsado (:active), el botón se encoge ligeramente. */
 .btn-enviar:active {
   transform: scale(0.98); /* Pequeño efecto de pulsación */
 }
 
 /* ETIQUETA W3SCHOOLS 5: @media crea reglas que solo se aplican si se cumple una condición, aquí que la pantalla mida 600px de ancho o menos (móviles). En ese caso el menú pasa a columna y se reducen tamaños y espacios para que la web se vea bien en pantallas pequeñas (diseño responsive). Va al final del archivo para que sus reglas tengan prioridad sobre las anteriores. */
 @media (max-width: 600px) {
+  /* En móvil el menú pasa de fila a columna y se centra. */
   nav ul {
     flex-direction: column;
     align-items: center;
     gap: 10px;
   }
-
+/* En móvil el título principal es más pequeño. */
   header h1 {
     font-size: 1.4rem;
   }
-
+/* En móvil las secciones tienen menos relleno para aprovechar mejor la pantalla. */
   section {
     padding: 15px;
   }
-
+/* En móvil los artículos también tienen menos relleno. */
   article {
     padding: 12px;
   }
@@ -346,26 +367,29 @@ form input[type="file"]::file-selector-button:hover {
 /* Ajuste de tamaño de imágenes (añadido al final) */
 
 /* Portada: más pequeña y centrada */
+/* Imagen de la portada: máximo 500px de ancho y centrada (margin auto reparte el espacio sobrante a ambos lados). */
 #portada img {
   max-width: 500px;
   margin: 15px auto;
 }
 
 /* Fotos principales de los coches: mismo tamaño y proporción 3:2 */
+/* Fotos que son enlaces directos dentro de cada artículo de coches (#coches article > a img). */
 #coches article > a img {
   max-width: 600px;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  aspect-ratio: 3 / 2; /* Fuerza una proporción de 3 de ancho por 2 de alto en todas las fotos */
+  object-fit: cover; /* Rellena la caja recortando lo que sobre, sin deformar */;
 }
 
 /* Fotos de la tabla "Modelos destacados" */
 table td img {
   max-width: 220px;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  aspect-ratio: 3 / 2; /* Fuerza una proporción de 3 de ancho por 2 de alto en todas las fotos */
+  object-fit: cover; /* Rellena la caja recortando lo que sobre, sin deformar */
   margin: 0;
 }
 /* Ajuste de tamaño y centrado de imágenes (añadido al final) */
+/* Este segundo bloque es el que manda en la web: va después del anterior, así que sus valores lo sustituyen (fotos de 750px y centradas). */
 
 /* Portada: más pequeña y centrada */
 #portada img {
@@ -374,6 +398,7 @@ table td img {
 }
 
 /* Fotos principales de los coches: centradas, mismo tamaño y proporción 3:2 */
+/* margin: 15px auto centra cada foto dentro del recuadro; max-width: 750px reduce el borde lateral. */
 #coches article > a img {
   max-width: 750px;
   margin: 15px auto;
@@ -382,6 +407,7 @@ table td img {
 }
 
 /* Fotos de la tabla "Modelos destacados": centradas en su celda */
+/* margin: 0 auto centra la foto horizontalmente dentro de su celda. */
 table td img {
   max-width: 220px;
   margin: 0 auto;
