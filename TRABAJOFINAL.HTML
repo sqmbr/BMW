@@ -34,7 +34,7 @@
           <picture>
             <source srcset="portada.webp" type="image/webp" />
             <a href="https://bmw.es" target="_blank">
-              <img src="portada.jpg" alt="Portada del proyecto: un BMW de la gama M"/>
+              <img src="portada.png" alt="Portada del proyecto: un BMW de la gama M"/>
             </a>
           </picture> <!--ETIQUETA 2: Para ofrecer una versión moderna y ligera (`.webp`) con respaldo automático a `.jpg` si el navegador es antiguo.-->
           <figcaption>Portada del proyecto BMW</figcaption>
@@ -60,13 +60,13 @@
         <p>Recibe novedades sobre preparaciones G-Power y comparte tu coche con la comunidad.</p>
         <!--ETIQUETA W3SCHOOLS 2: <mark> resalta un texto (por defecto con fondo amarillo) para llamar la atención del lector sobre una palabra importante, como si usaras un rotulador fosforito. Aquí destaca "G-Power", que es el tema principal de las novedades del club.-->
         <form action="#" method="POST" enctype="multipart/form-data">
-          <div class="form-group">
-            <label for="socio-email">Correo electrónico:</label>
-            <input type="email" id="socio-email" name="socio-email" required placeholder="aficionado@bmw.es" />
+          <div class="form-group"> <!-- Cada <div class="form-group"> agrupa una etiqueta y su campo, para poder darles estilo juntos desde el CSS. -->
+            <label for="socio-email">Correo electrónico:</label> <!-- <label for="...">: texto del campo. El for debe coincidir con el id del input, así al pulsar la etiqueta se activa el campo. -->
+            <input type="email" id="socio-email" name="socio-email" required placeholder="aficionado@bmw.es" /> <!-- type="email": comprueba que el texto tenga formato de correo. required: campo obligatorio. placeholder: texto de ejemplo que desaparece al escribir. name: nombre con el que se envía el dato. -->
           </div>
           <div class="form-group">
             <p>¿Tienes un BMW actualmente?</p>
-            <input type="radio" id="tiene-si" name="propietario" value="si" required />
+            <input type="radio" id="tiene-si" name="propietario" value="si" required /> <!-- type="radio": botones de opción única. Al tener el mismo name="propietario" solo se puede marcar uno de los dos. value es el dato que se envía. -->
             <label for="tiene-si">Sí, soy propietario</label>
 
             <input type="radio" id="tiene-no" name="propietario" value="no" />
@@ -74,12 +74,12 @@
           </div>
           <div class="form-group">
             <label for="anio-coche">Año de fabricación de tu coche (si tienes):</label>
-            <input type="number" id="anio-coche" name="anio-coche" min="1972" max="2026" placeholder="Ej. 2021" />
+            <input type="number" id="anio-coche" name="anio-coche" min="1972" max="2026" placeholder="Ej. 2021" /> <!-- type="number": solo admite números. min y max limitan el año permitido entre 1972 y 2026. -->
           </div>
           <div class="form-group">
-            <label for="modelo-coche">Modelo de tu coche (si tienes):</label>
+            <label for="modelo-coche">Modelo de tu coche (si tienes):</label> <!-- list="modelos-bmw" conecta este campo de texto con la lista de sugerencias <datalist> que hay justo debajo. -->
             <input type="text" id="modelo-coche" name="modelo-coche" list="modelos-bmw" placeholder="Empieza a escribir..." />
-            <datalist id="modelos-bmw">
+            <datalist id="modelos-bmw"> <!-- <datalist>: lista de sugerencias. Cada <option> es un modelo que el navegador propone mientras se escribe. -->
               <option value="BMW M2 CS"></option>
               <option value="BMW M3 Competition"></option>
               <option value="BMW M3 CS Touring"></option>
@@ -91,11 +91,12 @@
           </div>
           <div class="form-group">
             <label for="foto-coche">Sube una foto de tu BMW o tu coche favorito:</label>
-            <input type="file" id="foto-coche" name="foto-coche" accept="image/*" />
+            <input type="file" id="foto-coche" name="foto-coche" accept="image/*" /> <!-- type="file": permite elegir un archivo del dispositivo. accept="image/*" limita la selección a imágenes. -->
           </div>
-          <button type="submit" class="btn-enviar">Registrarme en el club</button>
+          <button type="submit" class="btn-enviar">Registrarme en el club</button> <!-- <button type="submit">: botón que envía el formulario. La clase btn-enviar le da su estilo rojo desde el CSS. -->
         </form>
       </section>
+      <!-- SECCIÓN COCHES: catálogo de modelos, cada uno dentro de su <article>. -->
       <section id="coches">
         <h2>Coches</h2>
 
@@ -116,14 +117,14 @@
             <caption>Las joyas de la colección</caption> <!--ETIQUETA 5: Utilizo la etiqueta <caption> para proporcionar un título descriptivo a la tabla, mejorando la accesibilidad.-->
             <thead>
               <tr>
-                <th scope="col">Modelo CS</th>
+                <th scope="col">Modelo CS</th> <!-- scope="col" indica que el encabezado se aplica a toda su columna (mejora la accesibilidad). -->
                 <th scope="col">Unidades Producidas</th>
                 <th scope="col">Precio original / mercado</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row"><img src="BMWM2CS.jpg" alt="BMW M2 CS (F87)" width="600" height="400" /></th>
+                <th scope="row"><img src="BMWM2CS.jpg" alt="BMW M2 CS (F87)" width="600" height="400" /></th> <!-- scope="row" indica que el encabezado se aplica a toda su fila. Aquí cada fila empieza con la foto del modelo. &gt; es el símbolo mayor que (>) escrito con código especial. -->
                 <td>2381u</td>
                 <td>Original: 104.000€ / Segunda mano: &gt;120.000€</td>
               </tr>
@@ -355,14 +356,14 @@
           </tbody>
         </table>
       </section>
-      
+      <!-- SECCIÓN CONFIGURADOR -->
       <section id="configurador">
         <h2>Configura tu BMW M Ideal</h2>
         <p>Personaliza cada detalle de tu próximo deportivo alemán.</p>
         <form action="#" method="POST">
           <div class="form-group">
             <label for="modelo-m">Elige tu modelo base:</label>
-            <select id="modelo-m" name="modelo-m" required>
+            <select id="modelo-m" name="modelo-m" required> <!-- <select>: lista desplegable para elegir una opción. <optgroup> agrupa las opciones por categorías y <option> es cada opción elegible. -->
                 <optgroup label="Gama M Competition">
                     <option value="m3-comp">BMW M3 Competition</option>
                     <option value="m4-comp">BMW M4 Competition</option>
@@ -379,7 +380,7 @@
 
           <div class="form-group">
             <label for="color-bmw">Color BMW Individual:</label>
-            <input type="color" id="color-bmw" name="color-bmw" value="#1e5c3a" />
+            <input type="color" id="color-bmw" name="color-bmw" value="#1e5c3a" /> <!-- type="color": abre un selector de color. value="#1e5c3a" es el color verde que aparece elegido por defecto. -->
           </div>
 
           <div class="form-group">
@@ -393,7 +394,7 @@
 
           <div class="form-group">
             <p>Equipamiento extra:</p>
-            <input type="checkbox" id="frenos-ceram" name="extras" value="carboceramicos" />
+            <input type="checkbox" id="frenos-ceram" name="extras" value="carboceramicos" /> <!-- type="checkbox": casillas de selección múltiple. Se pueden marcar varias a la vez, aunque compartan name="extras". -->
             <label for="frenos-ceram">Frenos M carbocerámicos</label>
 
             <input type="checkbox" id="pack-carbono" name="extras" value="carbono" />
@@ -471,7 +472,7 @@
       <section id="contacto">
         <h2>Formulario de Contacto</h2>
         <p>¿Tienes alguna duda sobre las versiones o quieres enviarnos una sugerencia? Escríbenos.</p>
-        <address>
+        <address> <!-- <address>: bloque con información de contacto. Aquí incluye un enlace a la atención al cliente oficial de BMW. -->
           Atención al cliente oficial:
           <a href="https://www.bmw.es/es/more-bmw/atencion-al-cliente.html" target="_blank" rel="noopener noreferrer">BMW España</a>
         </address>
@@ -480,7 +481,7 @@
         <form action="#" method="POST">
           <div class="form-group">
             <label for="nombre">Nombre completo:</label>
-            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre..." />
+            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre..." /> <!-- type="text": campo de texto de una línea. -->
           </div>
 
           <div class="form-group">
@@ -490,7 +491,7 @@
 
           <div class="form-group">
             <label for="gama-favorita">Tu gama BMW M favorita:</label>
-            <select id="gama-favorita" name="gama-favorita">
+            <select id="gama-favorita" name="gama-favorita"> <!-- <select> sin required: la primera opción (M Competition) queda elegida por defecto. -->
               <option value="competition">M Competition (Estándar)</option>
               <option value="cs">M CS (ClubSport)</option>
               <option value="csl">M CSL (Lightweight)</option>
@@ -503,7 +504,7 @@
             <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escribe aquí tu mensaje..."></textarea>
           </div>
 
-          <div class="form-group checkbox">
+          <div class="form-group checkbox"> <!-- La clase checkbox del div permite darle un estilo propio (casilla y texto en la misma línea). required obliga a marcar la casilla para enviar. -->
             <input type="checkbox" id="privacidad" name="privacidad" required />
             <label for="privacidad">Acepto los términos y condiciones de privacidad.</label>
           </div>
@@ -513,7 +514,7 @@
       </section>
     </main>
 
-    <footer>
+    <footer> <!-- <footer>: pie de página con los datos del proyecto. -->
       <p>Proyecto 1 · BMW · Taller integrador UT3 · <time datetime="2026">2026</time></p>
       <!--ETIQUETA W3SCHOOLS 5: <time> representa una fecha o una hora en un formato que entienden las máquinas. El atributo datetime="2026" es el valor "técnico" que leen navegadores y buscadores, mientras que el texto entre las etiquetas es lo que ve la persona. Útil para fechas de publicación, eventos o calendarios.-->
     </footer>
